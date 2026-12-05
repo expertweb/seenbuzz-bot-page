@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeenBuzzBot</title>
+<meta name="description" content="What SeenBuzzBot is, what it reads on a website, and how to keep it away.">
+<!--
+  The page SeenBuzzBot's User-Agent points to, served by GitHub Pages at https://bot.seenbuzz.com (owner, 5 Dec 2026). It is
+  the same text as the app's /bot page (src/app/bot/page.tsx); tests/bot-static-page.test.ts fails when they differ.
+  Static on purpose: no script, no outside font, picture or stylesheet, no tracking. Only the CSS below.
+-->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f3f4f7;color:#101323;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+main{max-width:48rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+.eyebrow{margin:0;color:#4338ca;font-size:.875rem;font-weight:600}
+h1{margin:.5rem 0 0;font-size:2rem;line-height:1.2}
+h2{margin:0;font-size:1.125rem}
+p,li{color:#4a5167;font-size:.9375rem}
+.lead{margin:.75rem 0 0}
+article{margin-top:1rem;padding:1.25rem;border:1px solid #eaecf0;border-radius:16px;background:#ffffff}
+.label{margin:.75rem 0 0;color:#101323;font-weight:600}
+ul,ol{margin:.375rem 0 0;padding-left:1.25rem}
+li{margin-top:.375rem}
+article>p{margin:.75rem 0 0}
+strong,.ink{color:#101323;font-weight:600}
+code,pre{background:#f6f7f9;color:#101323;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8125rem}
+code{padding:.125rem .375rem;border-radius:4px}
+pre{margin:.5rem 0 0;padding:.75rem;border-radius:10px;overflow-x:auto}
+a{color:#4338ca;font-weight:500}
+a:focus-visible{outline:2px solid #4338ca;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">SeenBuzzBot</p>
+<h1>About SeenBuzzBot</h1>
+<p class="lead">SeenBuzzBot is the small program SeenBuzz uses to read the public pages of a business&#39;s own website. It is used in two ways: when a SeenBuzz user adds that website to their leads, and when SeenBuzz itself checks business websites, in batches, to keep the lead bank it offers to its customers accurate. This page says what it reads in each case, what it checks for, what is kept, how it behaves and how to keep it away from your site.</p>
+
+<article>
+<h2>What it reads</h2>
+<p class="label">Always</p>
+<ul>
+<li>Only the website address it was given, and only that site: it does not follow a redirect to another website.</li>
+<li>Your robots.txt first, and then your home page and, at most, 3 Contact or About pages (the ones your home page links to and, when fewer than 3 such links were found, the usual addresses: /contact, /contact-us, /about, /about-us).</li>
+</ul>
+<p class="label">When a SeenBuzz user adds your website to their leads</p>
+<ul>
+<li>The home page is read only to find the links to your Contact and About pages; no address is taken from it.</li>
+<li>On the Contact and About pages, the email addresses printed there, as written out or in a mailto link. It ignores scripts and comments, and it never guesses or builds an address.</li>
+</ul>
+<p class="label">When SeenBuzz checks business websites in batches for its lead bank</p>
+<ul>
+<li>The home page is read to see whether the site works and is not a parked, for-sale or &quot;closed&quot; page, and to look for the business&#39;s name, phone number or street address in its text.</li>
+<li>If the home page does not mention the business, the Contact or About pages are read for the same words. Email addresses on those pages are not kept in this check; where a check counts them (for example to measure how many sites print one), it only counts them and keeps none.</li>
+</ul>
+<p>It has a list of social and similar platforms it never reads (it includes Facebook, Instagram, LinkedIn, X, YouTube, TikTok, Google and Yelp). It stops at a page that has a password field or answers &quot;unauthorized&quot;, &quot;forbidden&quot; or &quot;too many requests&quot;, and it does not read an address that leads to a private network. In the bank check it also stops at a page that asks the visitor to prove they are not a robot.</p>
+</article>
+
+<article>
+<h2>What it checks for</h2>
+<p>For the lead bank: whether your website works, and whether it mentions the business (its name, its phone number or its street address). That is all it looks for; it does not rate your site or your business.</p>
+</article>
+
+<article>
+<h2>How it behaves</h2>
+<ul>
+<li>It identifies itself in every request: <code>SeenBuzzBot/1.0 (+https://seenbuzz.com/bot)</code></li>
+<li>It reads your robots.txt first and obeys it, for the name SeenBuzzBot and for all robots. If robots.txt keeps robots away from your /contact page, it reads nothing more, and every later page it asks for is checked against it too. A site that blocks it in any other way is left alone, not read by any other means.</li>
+<li>At least 1 second between two requests to your site, with a time limit and a size limit on every page.</li>
+<li>It sends plain page requests only: it does not run scripts or fill in forms, and it does not hide who it is.</li>
+</ul>
+</article>
+
+<article>
+<h2>What is kept</h2>
+<p><span class="ink">When a SeenBuzz user adds your website to their leads:</span> the business email addresses it finds, with the page they were printed on and the time they were found, are saved in the workspace of that SeenBuzz user. Free personal mailboxes (for example Gmail, Yahoo or Outlook addresses) are left out, and the text of your pages is not stored.</p>
+<p><span class="ink">When SeenBuzz checks websites in batches for its lead bank:</span> only a result for each business is kept: the date of the check, whether the site works (or is parked, says closed, redirects to another website or blocks the check), and a yes or no for whether the business&#39;s name, phone number or street address was found. No page text is kept from that check, and no email address is kept either (they are counted only). If a SeenBuzz user later adds the website to their leads, the first case applies.</p>
+</article>
+
+<article>
+<h2>How to keep it away</h2>
+<ol>
+<li>Add this to your robots.txt (it works at once, and it is the way we can promise it is obeyed):
+<pre>User-agent: SeenBuzzBot
+Disallow: /</pre></li>
+<li>Or write to <a href="mailto:support@seenbuzz.com?subject=SeenBuzzBot">support@seenbuzz.com</a> with the subject <strong>SeenBuzzBot</strong> and your website address. Our team reads these messages; we do not promise an answer time.</li>
+</ol>
+</article>
+</main>
+</body>
+</html>
